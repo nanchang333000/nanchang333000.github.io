@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>网上南昌 · NANCHANG ONLINE</title>
-  <meta name="description" content="把一座 667 万人的城市做成能走进去的产品。按真实 OpenStreetMap 街区走进 8.8 × 7.2 公里的南昌核心区：过早摊、地铁过江、十桥护照、滕王阁诗词、夜市摆摊、赣江游船与周末烟花。" />
-  <meta name="keywords" content="网上南昌,南昌,网上城市,滕王阁,赣江,八一桥,南昌之星,网页游戏,3D 城市" />
-  <meta name="theme-color" content="#f4f0e6" />
+  <meta name="description" content="把一座 667 万人的城市做成能走进去的产品。按真实 OpenStreetMap 街区走进 8.8 × 7.2 公里的南昌核心区：过早摊、地铁过江、十桥护照、滕王阁诗词、夜市摆摊、赣江游船、夜钓与节庆烟花。" />
+  <meta name="keywords" content="网上南昌,南昌,网上城市,滕王阁,赣江,八一大桥,南昌之星,网页游戏,3D 城市" />
+  <meta name="theme-color" content="#f5f0e5" />
   <link rel="canonical" href="https://nanchang330000.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
@@ -21,26 +21,22 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f4f0e6;
-      --paper-deep: #e9e1cf;
-      --card: #fffdf8;
-      --ink: #16181c;
-      --ink2: #252a31;
-      --muted: #625f56;
-      --faint: #978f80;
-      --line: #dbd2bf;
-      --lime: #f2c14e;
-      --lime-soft: #fbf0d4;
+      --paper: #f5f0e5;
+      --paper-warm: #efe6d3;
+      --card: rgba(255, 253, 248, .78);
+      --ink: #14171c;
+      --ink2: #2c3138;
+      --muted: #5d5a51;
+      --line: rgba(20, 23, 28, .12);
+      --gold: #f2c14e;
+      --gold-soft: rgba(242, 193, 78, .38);
       --jade: #0f7a6a;
-      --jade-soft: #e2f0ec;
-      --coral: #c8402e;
-      --coral-soft: #fbeae4;
-      --blue: #2f62c9;
+      --vermilion: #c8402e;
+      --vermilion-deep: #98291b;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; }
@@ -51,38 +47,50 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.62;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
     a { color: inherit; }
-    ::selection { background: var(--lime); color: var(--ink); }
-    :focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: var(--gold); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; border-radius: 8px; }
 
     .page {
-      --scene-h: clamp(280px, 46vh, 540px);
+      --scene-h: clamp(260px, 41vh, 450px);
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 0 clamp(18px, 4vw, 56px);
+      padding: 0 clamp(20px, 4.4vw, 60px);
       background:
-        radial-gradient(1100px 560px at 78% -8%, rgba(242, 193, 78, .34), transparent 64%),
-        radial-gradient(900px 480px at 6% 108%, rgba(15, 122, 106, .14), transparent 62%),
-        var(--paper);
+        radial-gradient(960px 540px at 74% 66%, rgba(248, 198, 114, .30), rgba(248, 198, 114, 0) 68%),
+        radial-gradient(880px 480px at 14% 0%, rgba(255, 252, 245, .75), rgba(255, 252, 245, 0) 66%),
+        radial-gradient(760px 420px at 4% 100%, rgba(15, 122, 106, .10), rgba(15, 122, 106, 0) 64%),
+        linear-gradient(180deg, #f6f2e8 0%, #f4eee0 58%, #f2e8d4 100%);
     }
+
+    /* Fine organic Xuan-paper grain */
     .page::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background:
-        repeating-linear-gradient(0deg, rgba(22, 24, 28, .026) 0 1px, transparent 1px 4px),
-        radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(22, 24, 28, .07) 100%);
       z-index: 0;
+      opacity: .038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Soft framing vignette */
+    .page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at 50% 44%, transparent 56%, rgba(20, 23, 28, .055) 100%);
     }
 
     /* ---------- top bar ---------- */
@@ -93,7 +101,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: clamp(16px, 3vh, 28px) 0;
+      padding: max(18px, env(safe-area-inset-top)) 0 clamp(8px, 1.8vh, 18px);
     }
     .brand {
       display: inline-flex;
@@ -101,38 +109,228 @@
       gap: 11px;
       text-decoration: none;
       color: var(--ink);
+      flex: none;
     }
     .brand-seal {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
       background: var(--ink);
-      color: var(--lime);
-      font: 900 17px/1 var(--serif);
-      box-shadow: 3px 3px 0 rgba(22, 24, 28, .12);
+      color: var(--gold);
+      font: 900 16px/1 var(--serif);
+      box-shadow: 0 3px 10px rgba(20, 23, 28, .12);
       transform: rotate(-3deg);
     }
     .brand-word { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-word strong { font: 900 16px/1.1 var(--serif); letter-spacing: .14em; white-space: nowrap; }
-    .brand-word small { margin-top: 3px; font: 700 11px/1 var(--mono); letter-spacing: .2em; color: var(--muted); }
-    .topbar-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font: 700 11px/1 var(--mono);
-      letter-spacing: .14em;
+    .brand-word strong { font: 900 15.5px/1.1 var(--serif); letter-spacing: .16em; white-space: nowrap; }
+    .brand-word small { margin-top: 3px; font: 600 10.5px/1 var(--mono); letter-spacing: .18em; color: var(--muted); }
+    .topbar-coords {
+      font: 600 11.5px/1 var(--mono);
+      letter-spacing: .12em;
       color: var(--muted);
-      text-transform: uppercase;
       white-space: nowrap;
     }
-    .topbar-note i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--coral);
-      box-shadow: 0 0 0 4px var(--coral-soft);
+    .coords-sep { opacity: .45; padding: 0 8px; }
+
+    /* ---------- vertical colophon (single classical accent) ---------- */
+    .verse {
+      position: absolute;
+      right: clamp(20px, 4.4vw, 60px);
+      top: clamp(86px, 13vh, 128px);
+      z-index: 3;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      letter-spacing: .38em;
+      color: var(--ink2);
+      opacity: .76;
+      pointer-events: none;
+      user-select: none;
+    }
+    .verse span {
+      writing-mode: horizontal-tb;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--vermilion);
+      color: #fff8ef;
+      font: 900 12.5px/1 var(--serif);
+      letter-spacing: 0;
+      box-shadow: 0 3px 10px rgba(200, 64, 46, .22);
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(26px, 6.2vh, 78px) 0 calc(var(--scene-h) * .72);
+    }
+    .hero > * {
+      animation: rise 680ms var(--ease-out) both;
+    }
+    .hero > *:nth-child(1) { animation-delay: 40ms; }
+    .hero > *:nth-child(2) { animation-delay: 110ms; }
+    .hero > *:nth-child(3) { animation-delay: 180ms; }
+    .hero > *:nth-child(4) { animation-delay: 250ms; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-indent: .12em;
+      font-size: clamp(54px, 8.4vw, 102px);
+      line-height: 1.04;
+      color: var(--ink);
+      text-shadow: 0 2px 0 rgba(255, 253, 248, .55);
+    }
+    h1 small {
+      display: block;
+      margin-top: clamp(10px, 1.5vh, 14px);
+      font: italic 600 clamp(12px, 1.25vw, 14px)/1 var(--serif);
+      letter-spacing: .34em;
+      text-indent: .34em;
+      color: var(--jade);
+      opacity: .92;
+    }
+
+    .tagline {
+      margin: clamp(18px, 2.8vh, 28px) auto 0;
+      max-width: 34em;
+      font-family: var(--serif);
+      font-size: clamp(15.5px, 1.55vw, 19px);
+      line-height: 1.82;
+      color: var(--ink2);
+    }
+    .tagline b {
+      font-weight: 900;
+      color: var(--ink);
+      background: linear-gradient(transparent 66%, var(--gold-soft) 66%);
+      padding: 0 3px;
+    }
+    .keep { white-space: nowrap; }
+
+    .cta-block {
+      margin-top: clamp(24px, 3.6vh, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 34px 16px 40px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #d14835 0%, var(--vermilion) 100%);
+      color: #fffaf3;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: clamp(18.5px, 2vw, 22px);
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-indent: .18em;
+      box-shadow:
+        0 18px 38px rgba(152, 41, 27, .24),
+        0 4px 0 var(--vermilion-deep),
+        inset 0 1px 0 rgba(255, 255, 255, .28);
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 220ms var(--ease-out);
+      overflow: hidden;
+      isolation: isolate;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 30%, rgba(255, 248, 239, .30) 48%, transparent 66%);
+      transform: translateX(-125%);
+      transition: transform 640ms var(--ease-out);
+      z-index: -1;
+    }
+    .cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 24px 44px rgba(152, 41, 27, .28),
+        0 6px 0 var(--vermilion-deep),
+        inset 0 1px 0 rgba(255, 255, 255, .28);
+    }
+    .cta:hover::before { transform: translateX(125%); }
+    .cta:active {
+      transform: translateY(1px);
+      box-shadow: 0 10px 22px rgba(152, 41, 27, .22), 0 2px 0 var(--vermilion-deep);
+    }
+    .cta svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      transition: transform 220ms var(--ease-out);
+    }
+    .cta:hover svg { transform: translateX(4px); }
+
+    .cta-note {
+      margin: 0;
+      font: 500 12.5px/1.5 var(--sans);
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    /* Clean open editorial stats strip (no boxed pills colliding with skyline) */
+    .facts {
+      margin-top: clamp(18px, 2.8vh, 28px);
+      padding-top: clamp(14px, 2vh, 18px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 0;
+    }
+    .fact {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 0 16px;
+      font: 500 12.5px/1.3 var(--sans);
+      color: var(--muted);
+      position: relative;
+    }
+    .fact + .fact::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 1px;
+      height: 11px;
+      transform: translateY(-50%);
+      background: var(--line);
+    }
+    .fact b {
+      font: 700 13.5px/1 var(--serif);
+      color: var(--ink);
+      letter-spacing: .02em;
     }
 
     /* ---------- scene ---------- */
@@ -152,75 +350,76 @@
       height: var(--scene-h);
       display: block;
     }
-    /* 落日独立于天际线裁切层，任何宽高比下都完整可见 */
+
+    /* Smooth borderless setting sun */
     .sun {
-      --sun-size: calc(var(--scene-h) * .86);
+      --sun-size: calc(var(--scene-h) * 1.18);
       position: absolute;
       left: 73.6%;
-      bottom: calc(var(--scene-h) * .671);
+      bottom: calc(var(--scene-h) * .69);
       width: var(--sun-size);
       aspect-ratio: 1;
       transform: translate(-50%, 50%);
       border-radius: 50%;
       background:
         radial-gradient(circle,
-          rgba(255, 228, 154, .60) 0%,
-          rgba(255, 214, 132, .54) 28%,
-          rgba(250, 186, 96, .36) 44%,
-          rgba(244, 158, 76, .18) 60%,
-          rgba(238, 132, 68, .06) 74%,
-          rgba(238, 132, 68, 0) 90%);
-      animation: sun-glow 9s ease-in-out infinite;
+          rgba(255, 232, 166, .52) 0%,
+          rgba(252, 206, 118, .30) 20%,
+          rgba(246, 174, 88, .14) 38%,
+          rgba(240, 146, 74, .05) 56%,
+          rgba(240, 146, 74, 0) 72%);
+      animation: sun-glow 10s ease-in-out infinite;
     }
     .sun::before {
       content: "";
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 32.5%;
+      width: 24%;
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background:
-        radial-gradient(circle at 42% 34%,
-          #fff8dc 0%,
-          #ffedb0 16%,
-          #fdd17a 38%,
-          #f5ae56 64%,
-          #ea8847 88%,
-          rgba(234, 136, 71, .5) 97%,
-          rgba(234, 136, 71, 0) 103%);
-      filter: blur(.4px);
+        radial-gradient(circle at 42% 36%,
+          #fff9e4 0%,
+          #ffedb4 24%,
+          #fdd07a 52%,
+          #f2a54e 80%,
+          rgba(240, 148, 72, .25) 95%,
+          rgba(240, 148, 72, 0) 100%);
+      filter: blur(.5px);
     }
     .sun-veil {
       position: absolute;
       left: 73.6%;
-      height: clamp(4px, calc(var(--scene-h) * .015), 8px);
+      height: clamp(4px, calc(var(--scene-h) * .014), 7px);
       transform: translateX(-50%);
       border-radius: 999px;
       background: linear-gradient(90deg,
         rgba(255, 249, 238, 0) 0%,
-        rgba(255, 246, 229, .42) 22%,
-        rgba(255, 238, 205, .72) 48%,
-        rgba(255, 243, 220, .46) 72%,
+        rgba(255, 246, 229, .45) 26%,
+        rgba(255, 236, 198, .72) 50%,
+        rgba(255, 243, 220, .42) 74%,
         rgba(255, 249, 238, 0) 100%);
-      filter: blur(1.2px);
-      opacity: .62;
-      animation: veil-drift 21s ease-in-out infinite alternate;
+      filter: blur(1.4px);
+      opacity: .6;
+      animation: veil-drift 22s ease-in-out infinite alternate;
     }
-    .sun-veil.veil-a { width: calc(var(--scene-h) * .52); bottom: calc(var(--scene-h) * .60); }
-    .sun-veil.veil-b { width: calc(var(--scene-h) * .36); bottom: calc(var(--scene-h) * .745); opacity: .38; animation-delay: -8s; animation-duration: 26s; animation-direction: alternate-reverse; }
+    .sun-veil.veil-a { width: calc(var(--scene-h) * .48); bottom: calc(var(--scene-h) * .62); }
+    .sun-veil.veil-b { width: calc(var(--scene-h) * .32); bottom: calc(var(--scene-h) * .76); opacity: .36; animation-delay: -9s; animation-duration: 28s; animation-direction: alternate-reverse; }
+
     .cloud {
       position: absolute;
-      height: clamp(8px, calc(var(--scene-h) * .032), 16px);
+      height: clamp(8px, calc(var(--scene-h) * .030), 15px);
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 248, 236, 0) 0%, rgba(255, 248, 236, .82) 32%, rgba(255, 224, 178, .58) 66%, rgba(255, 248, 236, 0) 100%);
-      filter: blur(1px);
-      opacity: .68;
-      animation: cloud-drift 20s ease-in-out infinite alternate;
+      background: linear-gradient(90deg, rgba(255, 248, 236, 0) 0%, rgba(255, 248, 236, .78) 34%, rgba(255, 224, 178, .48) 68%, rgba(255, 248, 236, 0) 100%);
+      filter: blur(1.4px);
+      opacity: .62;
+      animation: cloud-drift 24s ease-in-out infinite alternate;
     }
-    .cloud-a { width: clamp(100px, calc(var(--scene-h) * .46), 250px); left: 55%; bottom: calc(var(--scene-h) * .84); }
-    .cloud-b { width: clamp(76px, calc(var(--scene-h) * .32), 170px); left: 81%; bottom: calc(var(--scene-h) * .93); opacity: .5; animation-delay: -7s; animation-duration: 24s; }
+    .cloud-a { width: clamp(110px, calc(var(--scene-h) * .48), 260px); left: 54%; bottom: calc(var(--scene-h) * .79); }
+    .cloud-b { width: clamp(76px, calc(var(--scene-h) * .32), 180px); left: 82%; bottom: calc(var(--scene-h) * .88); opacity: .46; animation-delay: -8s; animation-duration: 28s; }
+
     .scene-svg .sp-glints rect { transform-origin: center; animation: glint 4.8s ease-in-out infinite alternate; }
     .scene-svg .sp-glints rect:nth-child(2n) { fill: #fffdf8; }
     .scene-svg .sp-glints rect:nth-child(2) { animation-delay: -1.4s; }
@@ -233,28 +432,31 @@
     .scene-svg .sp-waves path { animation: wave 9s ease-in-out infinite alternate; }
     .scene-svg .sp-waves .w2 { animation-delay: -3s; }
     .scene-svg .sp-waves .w3 { animation-delay: -6s; }
+    .scene-svg .sp-waves .w4 { animation-delay: -4.5s; }
     .scene-svg .sp-waves .w-shine { animation: shine 7s linear infinite; }
     .scene-svg .sp-boat { animation: boat 5.5s ease-in-out infinite; }
     .scene-svg .smoke { animation: smoke 6s ease-in-out infinite; transform-origin: 444px 136px; }
-    @keyframes wheel { to { transform: rotate(360deg); } }
-    @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-26px); } }
-    @keyframes shine { to { stroke-dashoffset: -790; } }
-    @keyframes boat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes smoke { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: .65; transform: translateY(-4px); } }
-    @keyframes sun-glow { 0%, 100% { opacity: .92; transform: translate(-50%, 50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, 50%) scale(1.025); } }
-    @keyframes cloud-drift { from { transform: translateX(-10px); } to { transform: translateX(16px); } }
-    @keyframes veil-drift { from { transform: translateX(calc(-50% - 16px)); } to { transform: translateX(calc(-50% + 18px)); } }
-    @keyframes glint { from { opacity: .3; transform: scaleX(.9); } to { opacity: .8; transform: scaleX(1.08); } }
-    .scene-svg .sp-waves .w4 { animation-delay: -4.5s; }
+    .scene-svg .twg-glow { animation: lantern-breathe 4.4s ease-in-out infinite alternate; }
+    .scene-svg .windows-mid { animation: windows-dim 9s ease-in-out infinite alternate; }
     .parallax { transition: transform .8s var(--ease-out); }
     .bridge-lamps circle { animation: lamp-twinkle 3.4s ease-in-out infinite alternate; }
     .bridge-lamps path:nth-of-type(3n) + circle { animation-delay: -1.3s; }
     .bridge-lamps path:nth-of-type(3n+1) + circle { animation-delay: -2.4s; }
-    @keyframes lamp-twinkle { from { opacity: .5; } to { opacity: 1; } }
-    .scene-svg .windows-mid { animation: windows-dim 9s ease-in-out infinite alternate; }
-    @keyframes windows-dim { from { opacity: .34; } to { opacity: .56; } }
 
-    /* 海鸥：由近及远飞向落霞，逐渐缩小淡出 */
+    @keyframes wheel { to { transform: rotate(360deg); } }
+    @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-26px); } }
+    @keyframes shine { to { stroke-dashoffset: -790; } }
+    @keyframes boat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes smoke { 0%, 100% { opacity: .30; transform: translateY(0); } 50% { opacity: .60; transform: translateY(-4px); } }
+    @keyframes sun-glow { 0%, 100% { opacity: .92; transform: translate(-50%, 50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, 50%) scale(1.03); } }
+    @keyframes cloud-drift { from { transform: translateX(-12px); } to { transform: translateX(18px); } }
+    @keyframes veil-drift { from { transform: translateX(calc(-50% - 14px)); } to { transform: translateX(calc(-50% + 16px)); } }
+    @keyframes glint { from { opacity: .28; transform: scaleX(.92); } to { opacity: .82; transform: scaleX(1.08); } }
+    @keyframes lamp-twinkle { from { opacity: .48; } to { opacity: 1; } }
+    @keyframes windows-dim { from { opacity: .30; } to { opacity: .54; } }
+    @keyframes lantern-breathe { from { opacity: .72; } to { opacity: 1; } }
+
+    /* Distant gulls flying toward the sunset */
     .gull-layer { position: absolute; left: 0; right: 0; bottom: 0; height: var(--scene-h); pointer-events: none; z-index: 2; }
     .gull {
       position: absolute;
@@ -265,7 +467,7 @@
       animation: gull-fly var(--gd) linear var(--gdelay) infinite;
       will-change: transform, opacity;
     }
-    .gull svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 2px rgba(22, 24, 28, .14)); }
+    .gull svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 2px rgba(20, 23, 28, .12)); }
     .gull .wing-l, .gull .wing-r, .gull .body { fill: #fffaf0; stroke: #4b4f52; stroke-width: 1.15; stroke-linejoin: round; }
     .gull .body { stroke-width: 1; }
     .gull .tip { fill: #4b4f52; stroke: none; opacity: .72; }
@@ -279,284 +481,69 @@
     @keyframes gull-flap-r { from { transform: rotate(-11deg); } to { transform: rotate(13deg); } }
     @keyframes gull-fly {
       0% { opacity: 0; transform: translate(0, 0) scale(var(--gs0, 1)) rotate(-3deg); }
-      7% { opacity: .95; }
-      60% { opacity: .72; }
+      7% { opacity: .92; }
+      62% { opacity: .68; }
       100% { opacity: 0; transform: translate(var(--gdx), var(--gdy)) scale(var(--gs1, .18)) rotate(-10deg); }
     }
-
-    .verse {
-      position: absolute;
-      right: clamp(16px, 4vw, 56px);
-      top: clamp(86px, 13vh, 130px);
-      z-index: 3;
-      writing-mode: vertical-rl;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--serif);
-      font-size: 14px;
-      letter-spacing: .34em;
-      color: var(--ink2);
-      opacity: .8;
-      pointer-events: none;
-      user-select: none;
-    }
-    .verse span {
-      writing-mode: horizontal-tb;
-      display: grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      background: var(--coral);
-      color: #fff8ef;
-      font: 900 12px/1 var(--serif);
-      letter-spacing: 0;
-    }
-
-    /* ---------- hero ---------- */
-    .hero {
-      position: relative;
-      z-index: 3;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      width: min(840px, 100%);
-      margin: 0 auto;
-      padding: clamp(12px, 2.6vh, 38px) 0 clamp(150px, 21vh, 250px);
-    }
-    .hero > * {
-      animation: rise 620ms var(--ease-out) both;
-    }
-    .hero > *:nth-child(1) { animation-delay: 40ms; }
-    .hero > *:nth-child(2) { animation-delay: 90ms; }
-    .hero > *:nth-child(3) { animation-delay: 140ms; }
-    .hero > *:nth-child(4) { animation-delay: 190ms; }
-    .hero > *:nth-child(5) { animation-delay: 240ms; }
-    .hero > *:nth-child(6) { animation-delay: 290ms; }
-    .hero > *:nth-child(7) { animation-delay: 340ms; }
-    .hero > *:nth-child(8) { animation-delay: 390ms; }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: clamp(14px, 2.2vh, 22px);
-      font: 700 12px/1 var(--mono);
-      letter-spacing: .22em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .kicker i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--coral);
-      box-shadow: 0 0 0 4px var(--coral-soft);
-    }
-
-    .seal {
-      width: clamp(60px, 8vh, 78px);
-      height: clamp(60px, 8vh, 78px);
-      margin-bottom: clamp(12px, 2vh, 18px);
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: var(--ink);
-      color: var(--lime);
-      font: 900 clamp(28px, 4vh, 36px)/1 var(--serif);
-      box-shadow: 6px 6px 0 rgba(22, 24, 28, .12);
-      transform: rotate(-3deg);
-      animation: rise 620ms var(--ease-out) 90ms both, float 6s ease-in-out 800ms infinite;
-    }
-    @keyframes float { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-5px); } }
-
-    h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 900;
-      letter-spacing: .08em;
-      font-size: clamp(50px, 8.2vw, 96px);
-      line-height: 1.04;
-      color: var(--ink);
-      text-shadow: 0 2px 0 rgba(255, 253, 248, .6);
-    }
-    h1 small {
-      display: block;
-      margin-top: clamp(8px, 1.4vh, 14px);
-      font: italic 700 clamp(11px, 1.3vw, 13px)/1 var(--sans);
-      letter-spacing: .38em;
-      color: var(--jade);
-      text-indent: .38em;
-    }
-
-    .tagline {
-      margin: clamp(12px, 2.2vh, 20px) auto 0;
-      max-width: 34em;
-      font-family: var(--serif);
-      font-size: clamp(15px, 1.65vw, 19px);
-      line-height: 1.78;
-      color: var(--ink2);
-    }
-    .tagline b { font-weight: 900; color: var(--ink); background: linear-gradient(transparent 64%, rgba(242, 193, 78, .48) 64%); padding: 0 2px; }
-
-    .river-line {
-      display: block;
-      width: min(400px, 68%);
-      height: auto;
-      margin: clamp(8px, 1.4vh, 14px) auto 0;
-      overflow: visible;
-    }
-    .river-line path { fill: none; stroke-linecap: round; }
-
-    .cta-block {
-      margin-top: clamp(18px, 3vh, 28px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 17px 34px 17px 38px;
-      border-radius: 999px;
-      background: var(--coral);
-      color: #fff8ef;
-      text-decoration: none;
-      font-family: var(--serif);
-      font-size: clamp(19px, 2.2vw, 23px);
-      font-weight: 900;
-      letter-spacing: .16em;
-      text-indent: .16em;
-      box-shadow:
-        0 18px 40px rgba(140, 31, 20, .28),
-        0 4px 0 #8c1f14,
-        inset 0 1px 0 rgba(255, 255, 255, .24);
-      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
-      overflow: hidden;
-      isolation: isolate;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .cta::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 32%, rgba(255, 248, 239, .28) 48%, transparent 62%);
-      transform: translateX(-120%);
-      transition: transform 650ms var(--ease-out);
-      z-index: -1;
-    }
-    .cta:hover {
-      background: #b83726;
-      transform: translateY(-2px);
-      box-shadow:
-        0 24px 48px rgba(140, 31, 20, .34),
-        0 6px 0 #8c1f14,
-        inset 0 1px 0 rgba(255, 255, 255, .24);
-    }
-    .cta:hover::before { transform: translateX(120%); }
-    .cta:active { transform: translateY(1px); box-shadow: 0 12px 26px rgba(140, 31, 20, .28), 0 2px 0 #8c1f14; }
-    .cta svg {
-      width: 21px;
-      height: 21px;
-      flex: none;
-      transition: transform 220ms var(--ease-out);
-    }
-    .cta:hover svg { transform: translateX(4px); }
-    .cta-note {
-      margin: 0;
-      font: 600 12.5px/1.55 var(--sans);
-      letter-spacing: .02em;
-      color: var(--muted);
-    }
-    .cta-note b { color: var(--jade); font-weight: 700; }
-
-    .meta {
-      margin-top: clamp(14px, 2.4vh, 22px);
-      display: flex;
-      justify-content: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-    .meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 253, 248, .72);
-      font: 700 11px/1.3 var(--sans);
-      letter-spacing: .04em;
-      color: var(--muted);
-      backdrop-filter: blur(2px);
-    }
-    .meta span::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--jade);
-      flex: none;
-    }
-    .meta span:nth-child(2)::before { background: var(--lime); }
-    .meta span:nth-child(3)::before { background: var(--coral); }
-    .meta span:nth-child(4)::before { background: var(--blue); }
 
     /* ---------- foot ---------- */
     .foot {
       position: absolute;
-      left: clamp(18px, 4vw, 56px);
-      right: clamp(18px, 4vw, 56px);
-      bottom: 16px;
+      left: clamp(20px, 4.4vw, 60px);
+      right: clamp(20px, 4.4vw, 60px);
+      bottom: max(14px, env(safe-area-inset-bottom));
       z-index: 3;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
       pointer-events: none;
-      font: 700 11px/1.5 var(--mono);
-      letter-spacing: .14em;
-      color: var(--muted);
+      font: 600 11px/1.4 var(--mono);
+      letter-spacing: .12em;
+      color: #42484d;
     }
 
-    .brand { flex: none; }
-    @media (max-width: 760px) {
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
       .verse { display: none; }
-      .topbar { gap: 10px; }
-      .topbar-note { font-size: 11px; letter-spacing: .06em; }
-      .note-place, .note-sep { display: none; }
+    }
+    @media (max-width: 760px) {
+      .page { --scene-h: clamp(220px, 31vh, 290px); }
+      .topbar-coords { font-size: 11px; letter-spacing: .06em; }
+      .coords-place, .coords-sep { display: none; }
       .hero {
-        padding-top: clamp(14px, 3vh, 32px);
-        padding-bottom: clamp(132px, 22vh, 196px);
+        padding-top: clamp(28px, 6vh, 52px);
+        padding-bottom: calc(var(--scene-h) + 18px);
       }
-      .tagline { max-width: 23em; font-size: 15px; }
-      .page { --scene-h: clamp(220px, 32vh, 320px); }
-      .foot { justify-content: center; text-align: center; bottom: 10px; font-size: 11px; gap: 6px 12px; }
-      .river-line { width: min(280px, 72%); }
-      .cta { padding: 15px 28px 15px 31px; }
+      h1 { font-size: clamp(50px, 14vw, 72px); }
+      .tagline { max-width: 22em; font-size: 15px; line-height: 1.75; }
+      .facts { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 8px 24px; padding-top: 14px; }
+      .fact { padding: 0; font-size: 12px; justify-content: center; }
+      .fact::before, .fact + .fact::before { display: none; }
+      .cta { padding: 15px 28px 15px 33px; }
+      .scene-svg { width: 170%; left: 50%; right: auto; transform: translateX(-46%); }
+      .sun { left: 78%; bottom: calc(var(--scene-h) * .60); }
+      .sun-veil { left: 78%; }
+      .foot { justify-content: center; text-align: center; font-size: 10.5px; letter-spacing: .08em; }
+      .foot-brand { display: none; }
     }
     @media (max-width: 420px) {
       .brand-word small { display: none; }
-      .meta span { padding: 5px 10px; font-size: 11px; }
-      .meta { gap: 6px; }
-      .cta-note { font-size: 12px; letter-spacing: .02em; }
+      .cta-note { font-size: 12px; letter-spacing: .04em; }
+      .fact { padding: 0 10px; }
     }
-    @media (max-height: 700px) {
-      .hero { padding-top: 8px; padding-bottom: 140px; }
-      .seal { width: 52px; height: 52px; border-radius: 13px; margin-bottom: 9px; font-size: 25px; }
-      h1 { font-size: clamp(42px, 8vh, 64px); }
-      .tagline { line-height: 1.6; }
-      .river-line { display: none; }
-      .page { --scene-h: clamp(180px, 34vh, 280px); }
+    @media (max-height: 760px) and (min-width: 761px) {
+      .page { --scene-h: clamp(230px, 36vh, 300px); }
+      .hero {
+        padding-top: clamp(12px, 2.8vh, 28px);
+        padding-bottom: calc(var(--scene-h) * .68);
+      }
+      h1 { font-size: clamp(48px, 7.2vw, 72px); }
+      h1 small { margin-top: 8px; }
+      .tagline { margin-top: 14px; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.66; }
+      .cta-block { margin-top: 18px; }
+      .cta { padding: 13px 30px 13px 36px; font-size: 18px; }
+      .facts { margin-top: 14px; padding-top: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -578,25 +565,16 @@
           <small>NANCHANG ONLINE</small>
         </span>
       </a>
-      <div class="topbar-note" aria-label="南昌坐标">
-        <i aria-hidden="true"></i>
-        <span class="note-place">江西 · 南昌</span><span class="note-sep">&nbsp;&nbsp;/&nbsp;&nbsp;</span><span>28.68°N · 115.86°E</span>
+      <div class="topbar-coords" aria-label="南昌坐标">
+        <span class="coords-place">江西 · 南昌</span><span class="coords-sep">/</span><span>28.68°N · 115.86°E</span>
       </div>
     </header>
 
     <div class="verse" aria-hidden="true">豫章故郡 · 洪都新府<span>昌</span></div>
 
     <main class="hero">
-      <div class="kicker"><i aria-hidden="true"></i> 豫章故郡 · 洪都新府</div>
-      <div class="seal" aria-hidden="true">昌</div>
-      <h1>网上南昌<small>NANCHANG ONLINE</small></h1>
-      <p class="tagline">一座<b>可以进去过日子</b>的南昌。<br />30 分钟认得出它，3 小时走得完一条生活线，30 天后还记得那碗拌粉。</p>
-
-      <svg class="river-line" viewBox="0 0 520 64" aria-hidden="true">
-        <path d="M10 22 C 90 6, 160 38, 250 22 S 410 8, 510 24" stroke="#0f7a6a" stroke-width="2.6" opacity=".7" />
-        <path d="M10 38 C 110 22, 180 54, 270 38 S 420 24, 510 40" stroke="#f2c14e" stroke-width="2.6" />
-        <path d="M10 52 C 120 38, 190 66, 290 52 S 430 40, 510 54" stroke="#c8402e" stroke-width="2.2" opacity=".5" />
-      </svg>
+      <h1>网上南昌<small>Nanchang Online</small></h1>
+      <p class="tagline">一座<b>可以进去过日子</b>的南昌。<br />30 分钟认得出它，3 小时走得完一条生活线，<span class="keep">30 天后还记得那碗拌粉。</span></p>
 
       <div class="cta-block">
         <a class="cta" href="https://oldbird.run/nanchang330000/" aria-label="进入游戏">
@@ -605,14 +583,14 @@
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        <p class="cta-note">点击进入 3D 城市 · 游客可试玩</p>
+        <p class="cta-note">点击进入 3D 城市 · 游客免登录试玩</p>
       </div>
 
-      <div class="meta" aria-label="城市亮点">
-        <span>9,082 栋真实建筑</span>
-        <span>12 处城市地标</span>
-        <span>游船 · 夜市 · 烟花</span>
-        <span>15 所高校校服</span>
+      <div class="facts" aria-label="城市亮点">
+        <span class="fact"><b>8,394</b>栋建筑</span>
+        <span class="fact"><b>12</b>处地标</span>
+        <span class="fact"><b>29</b>所高校校服</span>
+        <span class="fact">昼夜光影 · 游船 · 烟花</span>
       </div>
     </main>
 
@@ -624,124 +602,122 @@
       <i class="cloud cloud-b"></i>
       <svg class="scene-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="lc-dusk" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#f6c95c" stop-opacity="0" />
-            <stop offset="60%" stop-color="#f6c95c" stop-opacity=".05" />
-            <stop offset="73.6%" stop-color="#f2b04e" stop-opacity=".24" />
-            <stop offset="86%" stop-color="#f6c95c" stop-opacity=".05" />
+          <radialGradient id="lc-dusk" cx="73.6%" cy="32%" r="36%" gradientUnits="objectBoundingBox">
+            <stop offset="0%" stop-color="#f2b04e" stop-opacity=".20" />
+            <stop offset="55%" stop-color="#f6c95c" stop-opacity=".07" />
             <stop offset="100%" stop-color="#f6c95c" stop-opacity="0" />
-          </linearGradient>
+          </radialGradient>
           <linearGradient id="lc-far" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#667c86" stop-opacity=".38" />
-            <stop offset="100%" stop-color="#9ca398" stop-opacity=".10" />
+            <stop offset="0%" stop-color="#667c86" stop-opacity=".34" />
+            <stop offset="100%" stop-color="#9ca398" stop-opacity=".08" />
           </linearGradient>
           <linearGradient id="lc-mid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#33434c" stop-opacity=".56" />
-            <stop offset="100%" stop-color="#58635f" stop-opacity=".24" />
+            <stop offset="0%" stop-color="#33434c" stop-opacity=".54" />
+            <stop offset="100%" stop-color="#58635f" stop-opacity=".20" />
           </linearGradient>
           <linearGradient id="lc-near" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1d252b" stop-opacity=".82" />
-            <stop offset="100%" stop-color="#303b40" stop-opacity=".48" />
+            <stop offset="0%" stop-color="#1b2329" stop-opacity=".84" />
+            <stop offset="100%" stop-color="#2e393f" stop-opacity=".50" />
           </linearGradient>
           <linearGradient id="lc-aerial" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f4f0e6" stop-opacity="0" />
-            <stop offset="55%" stop-color="#f4f0e6" stop-opacity=".34" />
-            <stop offset="100%" stop-color="#f4f0e6" stop-opacity=".06" />
+            <stop offset="0%" stop-color="#f5f0e5" stop-opacity="0" />
+            <stop offset="55%" stop-color="#f5f0e5" stop-opacity=".32" />
+            <stop offset="100%" stop-color="#f5f0e5" stop-opacity=".06" />
           </linearGradient>
           <linearGradient id="lc-twin" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#394850" stop-opacity=".78" />
-            <stop offset="100%" stop-color="#948768" stop-opacity=".55" />
+            <stop offset="0%" stop-color="#37464e" stop-opacity=".80" />
+            <stop offset="100%" stop-color="#968766" stop-opacity=".56" />
           </linearGradient>
           <linearGradient id="lc-river" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#c7dfea" />
-            <stop offset="40%" stop-color="#a1c9dc" />
-            <stop offset="75%" stop-color="#99c3d7" />
-            <stop offset="100%" stop-color="#e3ede7" />
+            <stop offset="0%" stop-color="#c3dde8" />
+            <stop offset="38%" stop-color="#9ac5da" />
+            <stop offset="74%" stop-color="#94bfd4" />
+            <stop offset="100%" stop-color="#e5eee9" />
           </linearGradient>
           <linearGradient id="lc-haze" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f4f0e6" stop-opacity="0" />
-            <stop offset="100%" stop-color="#f4f0e6" stop-opacity=".62" />
+            <stop offset="0%" stop-color="#f5f0e5" stop-opacity="0" />
+            <stop offset="100%" stop-color="#f5f0e5" stop-opacity=".72" />
           </linearGradient>
           <pattern id="lc-windows" width="14" height="16" patternUnits="userSpaceOnUse">
-            <rect x="3" y="4" width="3.4" height="5.4" rx=".6" fill="#f2c14e" opacity=".85" />
+            <rect x="3" y="4" width="3.4" height="5.4" rx=".6" fill="#f2c14e" opacity=".86" />
           </pattern>
         </defs>
 
         <!-- 落霞余晖 -->
         <rect x="0" y="180" width="1440" height="230" fill="url(#lc-dusk)" />
 
-        <!-- 远山 -->
-        <path d="M0 322 C 140 274, 240 294, 360 308 C 500 324, 620 288, 760 304 C 900 320, 1040 282, 1180 300 C 1300 316, 1380 302, 1440 308 L1440 420 L0 420 Z" fill="#0f7a6a" opacity=".07" />
+        <!-- 远山（西山梅岭） -->
+        <path d="M0 322 C 140 274, 240 294, 360 308 C 500 324, 620 288, 760 304 C 900 320, 1040 282, 1180 300 C 1300 316, 1380 302, 1440 308 L1440 420 L0 420 Z" fill="#0f7a6a" opacity=".075" />
         <path d="M0 318 C 200 286, 380 300, 560 292 C 760 282, 920 302, 1100 288 C 1260 278, 1360 294, 1440 290 L1440 360 L0 360 Z" fill="#0f7a6a" opacity=".05" />
 
         <!-- 远景楼群 -->
         <g class="parallax layer-far" data-depth="2.4" fill="url(#lc-far)">
-        <rect x="10" y="262" width="28" height="60" />
-        <rect x="42" y="248" width="18" height="74" />
-        <rect x="64" y="270" width="34" height="52" />
-        <rect x="104" y="238" width="22" height="84" />
-        <rect x="130" y="256" width="30" height="66" />
-        <rect x="268" y="252" width="26" height="70" />
-        <rect x="298" y="236" width="16" height="86" />
-        <rect x="318" y="264" width="28" height="58" />
-        <rect x="356" y="246" width="20" height="76" />
-        <rect x="500" y="254" width="22" height="68" />
-        <rect x="538" y="250" width="24" height="72" />
-        <rect x="566" y="232" width="18" height="90" />
-        <rect x="588" y="262" width="28" height="60" />
-        <rect x="624" y="244" width="18" height="78" />
-        <rect x="646" y="268" width="26" height="54" />
-        <rect x="726" y="244" width="24" height="78" />
-        <rect x="754" y="230" width="18" height="92" />
-        <rect x="776" y="258" width="28" height="64" />
-        <rect x="810" y="246" width="16" height="76" />
-        <rect x="1068" y="238" width="22" height="84" />
-        <rect x="1094" y="258" width="28" height="64" />
-        <rect x="1128" y="228" width="18" height="94" />
-        <rect x="1152" y="250" width="24" height="72" />
-        <rect x="1240" y="244" width="22" height="78" />
-        <rect x="1266" y="262" width="30" height="60" />
-        <rect x="1300" y="236" width="18" height="86" />
-        <rect x="1322" y="254" width="36" height="68" />
-        <rect x="1364" y="240" width="22" height="82" />
-        <rect x="1390" y="260" width="38" height="62" />
-        <path d="M1128 228V208h1.6v20ZM754 230V214h1.4v16ZM104 238V220h1.4v18ZM1300 236V218h1.4v18Z" opacity=".7" />
+          <rect x="10" y="262" width="28" height="60" />
+          <rect x="42" y="248" width="18" height="74" />
+          <rect x="64" y="270" width="34" height="52" />
+          <rect x="104" y="238" width="22" height="84" />
+          <rect x="130" y="256" width="30" height="66" />
+          <rect x="268" y="252" width="26" height="70" />
+          <rect x="298" y="236" width="16" height="86" />
+          <rect x="318" y="264" width="28" height="58" />
+          <rect x="356" y="246" width="20" height="76" />
+          <rect x="500" y="254" width="22" height="68" />
+          <rect x="538" y="250" width="24" height="72" />
+          <rect x="566" y="232" width="18" height="90" />
+          <rect x="588" y="262" width="28" height="60" />
+          <rect x="624" y="244" width="18" height="78" />
+          <rect x="646" y="268" width="26" height="54" />
+          <rect x="726" y="244" width="24" height="78" />
+          <rect x="754" y="230" width="18" height="92" />
+          <rect x="776" y="258" width="28" height="64" />
+          <rect x="810" y="246" width="16" height="76" />
+          <rect x="1068" y="238" width="22" height="84" />
+          <rect x="1094" y="258" width="28" height="64" />
+          <rect x="1128" y="228" width="18" height="94" />
+          <rect x="1152" y="250" width="24" height="72" />
+          <rect x="1240" y="244" width="22" height="78" />
+          <rect x="1266" y="262" width="30" height="60" />
+          <rect x="1300" y="236" width="18" height="86" />
+          <rect x="1322" y="254" width="36" height="68" />
+          <rect x="1364" y="240" width="22" height="82" />
+          <rect x="1390" y="260" width="38" height="62" />
+          <path d="M1128 228V208h1.6v20ZM754 230V214h1.4v16ZM104 238V220h1.4v18ZM1300 236V218h1.4v18Z" opacity=".7" />
         </g>
         <rect x="0" y="224" width="1440" height="110" fill="url(#lc-aerial)" />
 
         <!-- 中景楼群 -->
         <g class="parallax layer-mid" data-depth="4.2" fill="url(#lc-mid)">
-        <rect x="66" y="258" width="26" height="64" />
-        <rect x="96" y="274" width="30" height="48" />
-        <rect x="196" y="266" width="24" height="56" />
-        <rect x="226" y="280" width="34" height="42" />
-        <rect x="330" y="272" width="28" height="50" />
-        <rect x="520" y="260" width="28" height="62" />
-        <rect x="556" y="276" width="32" height="46" />
-        <rect x="604" y="268" width="24" height="54" />
-        <rect x="636" y="282" width="26" height="40" />
-        <rect x="696" y="272" width="22" height="50" />
-        <rect x="760" y="262" width="24" height="60" />
-        <rect x="800" y="278" width="30" height="44" />
-        <rect x="1094" y="266" width="24" height="56" />
-        <rect x="1122" y="280" width="28" height="42" />
-        <rect x="1214" y="270" width="30" height="52" />
-        <rect x="1250" y="274" width="24" height="48" />
-        <rect x="1330" y="260" width="30" height="62" />
-        <rect x="1364" y="276" width="28" height="46" />
-        <rect x="1410" y="270" width="30" height="52" />
+          <rect x="66" y="258" width="26" height="64" />
+          <rect x="96" y="274" width="30" height="48" />
+          <rect x="196" y="266" width="24" height="56" />
+          <rect x="226" y="280" width="34" height="42" />
+          <rect x="330" y="272" width="28" height="50" />
+          <rect x="520" y="260" width="28" height="62" />
+          <rect x="556" y="276" width="32" height="46" />
+          <rect x="604" y="268" width="24" height="54" />
+          <rect x="636" y="282" width="26" height="40" />
+          <rect x="696" y="272" width="22" height="50" />
+          <rect x="760" y="262" width="24" height="60" />
+          <rect x="800" y="278" width="30" height="44" />
+          <rect x="1094" y="266" width="24" height="56" />
+          <rect x="1122" y="280" width="28" height="42" />
+          <rect x="1214" y="270" width="30" height="52" />
+          <rect x="1250" y="274" width="24" height="48" />
+          <rect x="1330" y="260" width="30" height="62" />
+          <rect x="1364" y="276" width="28" height="46" />
+          <rect x="1410" y="270" width="30" height="52" />
         </g>
-        <g class="parallax layer-mid-windows windows-mid" data-depth="4.2" fill="url(#lc-windows)" opacity=".46">
-        <rect x="66" y="258" width="26" height="64" />
-        <rect x="196" y="266" width="24" height="56" />
-        <rect x="520" y="260" width="28" height="62" />
-        <rect x="760" y="262" width="24" height="60" />
-        <rect x="1094" y="266" width="24" height="56" />
-        <rect x="1330" y="260" width="30" height="62" />
+        <g class="parallax layer-mid-windows windows-mid" data-depth="4.2" fill="url(#lc-windows)" opacity=".44">
+          <rect x="66" y="258" width="26" height="64" />
+          <rect x="196" y="266" width="24" height="56" />
+          <rect x="520" y="260" width="28" height="62" />
+          <rect x="760" y="262" width="24" height="60" />
+          <rect x="1094" y="266" width="24" height="56" />
+          <rect x="1330" y="260" width="30" height="62" />
         </g>
 
         <!-- 绳金塔 -->
-        <g class="parallax layer-pagoda" data-depth="4.8" fill="#2c363d" opacity=".68">
+        <g class="parallax layer-pagoda" data-depth="4.8" fill="#2b353c" opacity=".72">
           <rect x="699" y="146" width="2.4" height="34" />
           <path d="M684 180 L716 180 L710 186 L690 186 Z" /><rect x="688" y="186" width="24" height="16" />
           <path d="M686 202 L714 202 L708 208 L692 208 Z" /><rect x="691" y="208" width="18" height="16" />
@@ -749,17 +725,17 @@
           <path d="M690 246 L710 246 L705 252 L695 252 Z" /><rect x="695" y="252" width="10" height="16" />
           <path d="M692 268 L708 268 L704 274 L696 274 Z" /><rect x="696" y="274" width="8" height="48" />
         </g>
-        <g class="parallax" data-depth="4.8" fill="#f2c14e" opacity=".72">
+        <g class="parallax" data-depth="4.8" fill="#f2c14e" opacity=".78">
           <rect x="697" y="191" width="4.6" height="5" rx=".8" /><rect x="698" y="213" width="4" height="4.4" rx=".8" />
           <rect x="698.4" y="235" width="3.2" height="4" rx=".7" /><rect x="699" y="257" width="2.4" height="3.4" rx=".6" />
-          <rect x="698.5" y="290" width="3.6" height="7" rx=".8" opacity=".6" />
+          <rect x="698.5" y="290" width="3.6" height="7" rx=".8" opacity=".62" />
         </g>
-        <g class="parallax" data-depth="4.8" stroke="#f6d38b" fill="none" stroke-width="1.1" opacity=".3" stroke-linecap="round">
+        <g class="parallax" data-depth="4.8" stroke="#f6d38b" fill="none" stroke-width="1.1" opacity=".32" stroke-linecap="round">
           <path d="M716 180 L710 186M714 202 L708 208M712 224 L706 230M710 246 L705 252M708 268 L704 274" />
         </g>
 
         <!-- 南昌之星 -->
-        <g class="parallax layer-wheel" data-depth="6" stroke="#252a31" fill="none" opacity=".66">
+        <g class="parallax layer-wheel" data-depth="6" stroke="#252a31" fill="none" opacity=".70">
           <g class="sp-wheel">
             <circle cx="210" cy="228" r="64" stroke-width="3" />
             <circle cx="210" cy="228" r="51" stroke-width="1.1" opacity=".55" />
@@ -772,54 +748,54 @@
             </g>
           </g>
           <path d="M210 228 176 322M210 228 244 322M186 286H234" stroke-width="3" />
-          <circle cx="210" cy="228" r="4" fill="#f2c14e" stroke="none" opacity=".85" />
+          <circle cx="210" cy="228" r="4" fill="#f2c14e" stroke="none" opacity=".9" />
         </g>
 
         <!-- 近景楼群 -->
         <g class="parallax layer-near" data-depth="7.5" fill="url(#lc-near)">
-        <rect x="0" y="282" width="38" height="40" />
-        <rect x="42" y="292" width="28" height="30" />
-        <rect x="80" y="272" width="24" height="50" />
-        <rect x="286" y="286" width="38" height="36" />
-        <rect x="330" y="276" width="26" height="46" />
-        <rect x="520" y="284" width="32" height="38" />
-        <rect x="558" y="270" width="30" height="52" />
-        <rect x="596" y="288" width="38" height="34" />
-        <rect x="652" y="282" width="22" height="40" />
-        <rect x="706" y="288" width="30" height="34" />
-        <rect x="746" y="276" width="26" height="46" />
-        <rect x="778" y="288" width="28" height="34" />
-        <rect x="1082" y="286" width="34" height="36" />
-        <rect x="1226" y="282" width="28" height="40" />
-        <rect x="1258" y="268" width="32" height="54" />
-        <rect x="1296" y="286" width="26" height="36" />
-        <rect x="1352" y="270" width="38" height="52" />
-        <rect x="1398" y="284" width="42" height="38" />
+          <rect x="0" y="282" width="38" height="40" />
+          <rect x="42" y="292" width="28" height="30" />
+          <rect x="80" y="272" width="24" height="50" />
+          <rect x="286" y="286" width="38" height="36" />
+          <rect x="330" y="276" width="26" height="46" />
+          <rect x="520" y="284" width="32" height="38" />
+          <rect x="558" y="270" width="30" height="52" />
+          <rect x="596" y="288" width="38" height="34" />
+          <rect x="652" y="282" width="22" height="40" />
+          <rect x="706" y="288" width="30" height="34" />
+          <rect x="746" y="276" width="26" height="46" />
+          <rect x="778" y="288" width="28" height="34" />
+          <rect x="1082" y="286" width="34" height="36" />
+          <rect x="1226" y="282" width="28" height="40" />
+          <rect x="1258" y="268" width="32" height="54" />
+          <rect x="1296" y="286" width="26" height="36" />
+          <rect x="1352" y="270" width="38" height="52" />
+          <rect x="1398" y="284" width="42" height="38" />
         </g>
-        <g class="parallax layer-near-windows" data-depth="7.5" fill="url(#lc-windows)" opacity=".6">
-        <rect x="80" y="272" width="24" height="50" />
-        <rect x="558" y="270" width="30" height="52" />
-        <rect x="1258" y="268" width="32" height="54" />
-        <rect x="1352" y="270" width="38" height="52" />
-        <rect x="520" y="284" width="32" height="38" />
+        <g class="parallax layer-near-windows" data-depth="7.5" fill="url(#lc-windows)" opacity=".62">
+          <rect x="80" y="272" width="24" height="50" />
+          <rect x="558" y="270" width="30" height="52" />
+          <rect x="1258" y="268" width="32" height="54" />
+          <rect x="1352" y="270" width="38" height="52" />
+          <rect x="520" y="284" width="32" height="38" />
         </g>
 
         <!-- 绿地双子塔 -->
         <g class="parallax layer-twin" data-depth="6.5">
           <path d="M1176 322V170l16 -12v164Z" fill="url(#lc-twin)" />
           <path d="M1200 322V164l16 10v148Z" fill="url(#lc-twin)" />
-          <g stroke="#f6d38b" fill="none" stroke-width="1.3" opacity=".55" stroke-linecap="round">
+          <g stroke="#f6d38b" fill="none" stroke-width="1.3" opacity=".6" stroke-linecap="round">
             <path d="M1192 158V318M1216 174V318" />
           </g>
-          <path d="M1176 170 1192 158 1200 164 1216 174" fill="none" stroke="#f6d38b" stroke-width="1.1" opacity=".4" />
-          <g stroke="#f4f0e6" stroke-width=".7" opacity=".24">
+          <path d="M1176 170 1192 158 1200 164 1216 174" fill="none" stroke="#f6d38b" stroke-width="1.1" opacity=".45" />
+          <g stroke="#f5f0e5" stroke-width=".7" opacity=".26">
             <path d="M1179 190h11M1179 212h11M1179 234h11M1179 256h11M1179 278h11M1179 300h11" />
             <path d="M1203 188h11M1203 210h11M1203 232h11M1203 254h11M1203 276h11M1203 298h11" />
           </g>
         </g>
 
         <!-- 滕王阁 -->
-        <g class="parallax layer-pavilion" data-depth="6.8" fill="#252a31" opacity=".88">
+        <g class="parallax layer-pavilion" data-depth="6.8" fill="#232930" opacity=".92">
           <rect x="366" y="306" width="156" height="16" rx="2" />
           <rect x="382" y="292" width="124" height="14" />
           <rect x="394" y="258" width="100" height="34" />
@@ -830,111 +806,76 @@
           <path d="M402 190 Q 444 181 486 190 L 496 180 Q 468 173 444 177 Q 420 173 392 180 Z" />
           <path d="M416 178 Q 444 146 472 178 Z" />
           <rect x="442" y="136" width="4" height="20" rx="2" />
-          <path class="smoke" d="M444 134 q-8 -10 2 -18 q8 -8 0 -16" fill="none" stroke="#978f80" stroke-width="2.2" stroke-linecap="round" opacity=".45" />
-          <g fill="#f2c14e" opacity=".9">
+          <path class="smoke" d="M444 134 q-8 -10 2 -18 q8 -8 0 -16" fill="none" stroke="#978f80" stroke-width="2.2" stroke-linecap="round" opacity=".42" />
+          <g class="twg-glow" fill="#f2c14e">
             <rect x="408" y="268" width="7" height="11" rx="1" /><rect x="428" y="268" width="7" height="11" rx="1" />
             <rect x="448" y="268" width="7" height="11" rx="1" /><rect x="468" y="268" width="7" height="11" rx="1" />
             <rect x="420" y="232" width="6" height="9" rx="1" /><rect x="440" y="232" width="6" height="9" rx="1" />
             <rect x="460" y="232" width="6" height="9" rx="1" />
           </g>
         </g>
-        <g class="parallax" data-depth="6.8" stroke="#f6cf87" fill="none" stroke-width="1.2" opacity=".38" stroke-linecap="round">
+        <g class="parallax" data-depth="6.8" stroke="#f6cf87" fill="none" stroke-width="1.2" opacity=".42" stroke-linecap="round">
           <path d="M452 240 Q 488 237 522 247" />
           <path d="M452 206 Q 482 205 508 212" />
           <path d="M452 176 Q 476 174 496 180" />
           <path d="M448 154 Q 462 163 471 177" opacity=".7" />
         </g>
-        <g class="parallax" data-depth="6.8" fill="#e2553d">
-          <circle cx="372" cy="266" r="2.3" /><circle cx="518" cy="266" r="2.3" />
+        <g class="parallax twg-glow" data-depth="6.8" fill="#e2553d">
+          <circle cx="372" cy="266" r="2.4" /><circle cx="518" cy="266" r="2.4" />
         </g>
 
         <!-- 八一大桥 -->
         <g class="parallax layer-bridge" data-depth="5.5">
           <g class="cables" stroke="#252a31" fill="none" stroke-width="1.05" opacity=".42" stroke-linecap="round">
-          <path d="M900 218 L824 298.3" />
-          <path d="M900 218 L846 297.6" />
-          <path d="M900 218 L868 297.1" />
-          <path d="M900 218 L886 296.7" />
-          <path d="M900 218 L916 296.2" />
-          <path d="M900 218 L938 296.0" />
-          <path d="M900 218 L960 295.8" />
-          <path d="M900 218 L982 295.8" />
-          <path d="M1048 218 L966 295.8" />
-          <path d="M1048 218 L988 295.8" />
-          <path d="M1048 218 L1010 295.9" />
-          <path d="M1048 218 L1030 296.1" />
-          <path d="M1048 218 L1068 296.6" />
-          <path d="M1048 218 L1090 297.0" />
-          <path d="M1048 218 L1112 297.6" />
-          <path d="M1048 218 L1134 298.2" />
-          <path d="M1048 218 L1152 298.8" />
+            <path d="M900 218 L824 298.3" /><path d="M900 218 L846 297.6" /><path d="M900 218 L868 297.1" /><path d="M900 218 L886 296.7" />
+            <path d="M900 218 L916 296.2" /><path d="M900 218 L938 296.0" /><path d="M900 218 L960 295.8" /><path d="M900 218 L982 295.8" />
+            <path d="M1048 218 L966 295.8" /><path d="M1048 218 L988 295.8" /><path d="M1048 218 L1010 295.9" /><path d="M1048 218 L1030 296.1" />
+            <path d="M1048 218 L1068 296.6" /><path d="M1048 218 L1090 297.0" /><path d="M1048 218 L1112 297.6" /><path d="M1048 218 L1134 298.2" /><path d="M1048 218 L1152 298.8" />
           </g>
-          <g class="cables-lit" stroke="#f6d38b" fill="none" stroke-width=".9" opacity=".34" stroke-linecap="round">
-          <path d="M900 218 L916 296.2" />
-          <path d="M900 218 L938 296.0" />
-          <path d="M900 218 L960 295.8" />
-          <path d="M900 218 L982 295.8" />
-          <path d="M1048 218 L1068 296.6" />
-          <path d="M1048 218 L1090 297.0" />
-          <path d="M1048 218 L1112 297.6" />
-          <path d="M1048 218 L1134 298.2" />
-          <path d="M1048 218 L1152 298.8" />
+          <g class="cables-lit" stroke="#f6d38b" fill="none" stroke-width=".9" opacity=".36" stroke-linecap="round">
+            <path d="M900 218 L916 296.2" /><path d="M900 218 L938 296.0" /><path d="M900 218 L960 295.8" /><path d="M900 218 L982 295.8" />
+            <path d="M1048 218 L1068 296.6" /><path d="M1048 218 L1090 297.0" /><path d="M1048 218 L1112 297.6" /><path d="M1048 218 L1134 298.2" /><path d="M1048 218 L1152 298.8" />
           </g>
           <g fill="#252a31">
-        <g>
-          <path d="M894.5 303 C 896 274, 898 242, 899 214 L 901 214 C 902 242, 904 274, 905.5 303 Z" />
-          <path d="M890 262 H910" fill="none" stroke="#252a31" stroke-width="3" stroke-linecap="round" />
-          <path d="M893 282 H907" fill="none" stroke="#252a31" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M900 214 V196" fill="none" stroke="#252a31" stroke-width="2" stroke-linecap="round" />
-          <circle cx="900" cy="195" r="1.7" fill="#f2c14e" />
-          <path d="M901 214 C 902 242, 904 274, 905.5 303" fill="none" stroke="#f6d38b" stroke-width=".9" opacity=".5" />
-        </g>
-        <g>
-          <path d="M1042.5 303 C 1044 274, 1046 242, 1047 214 L 1049 214 C 1050 242, 1052 274, 1053.5 303 Z" />
-          <path d="M1038 262 H1058" fill="none" stroke="#252a31" stroke-width="3" stroke-linecap="round" />
-          <path d="M1041 282 H1055" fill="none" stroke="#252a31" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M1048 214 V196" fill="none" stroke="#252a31" stroke-width="2" stroke-linecap="round" />
-          <circle cx="1048" cy="195" r="1.7" fill="#f2c14e" />
-          <path d="M1049 214 C 1050 242, 1052 274, 1053.5 303" fill="none" stroke="#f6d38b" stroke-width=".9" opacity=".5" />
-        </g>
+            <g>
+              <path d="M894.5 303 C 896 274, 898 242, 899 214 L 901 214 C 902 242, 904 274, 905.5 303 Z" />
+              <path d="M890 262 H910" fill="none" stroke="#252a31" stroke-width="3" stroke-linecap="round" />
+              <path d="M893 282 H907" fill="none" stroke="#252a31" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M900 214 V196" fill="none" stroke="#252a31" stroke-width="2" stroke-linecap="round" />
+              <circle cx="900" cy="195" r="1.8" fill="#f2c14e" />
+              <path d="M901 214 C 902 242, 904 274, 905.5 303" fill="none" stroke="#f6d38b" stroke-width=".9" opacity=".5" />
+            </g>
+            <g>
+              <path d="M1042.5 303 C 1044 274, 1046 242, 1047 214 L 1049 214 C 1050 242, 1052 274, 1053.5 303 Z" />
+              <path d="M1038 262 H1058" fill="none" stroke="#252a31" stroke-width="3" stroke-linecap="round" />
+              <path d="M1041 282 H1055" fill="none" stroke="#252a31" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M1048 214 V196" fill="none" stroke="#252a31" stroke-width="2" stroke-linecap="round" />
+              <circle cx="1048" cy="195" r="1.8" fill="#f2c14e" />
+              <path d="M1049 214 C 1050 242, 1052 274, 1053.5 303" fill="none" stroke="#f6d38b" stroke-width=".9" opacity=".5" />
+            </g>
           </g>
           <path d="M738 306 Q 980 294 1222 306" fill="none" stroke="#1f262c" stroke-width="6.5" opacity=".32" stroke-linecap="round" />
           <path d="M738 303 Q 980 291 1222 303" fill="none" stroke="#252a31" stroke-width="4.4" stroke-linecap="round" />
-          <path d="M738 300.4 Q 980 288.4 1222 300.4" fill="none" stroke="#f6d38b" stroke-width="1.1" opacity=".45" stroke-linecap="round" />
+          <path d="M738 300.4 Q 980 288.4 1222 300.4" fill="none" stroke="#f6d38b" stroke-width="1.1" opacity=".48" stroke-linecap="round" />
           <path d="M770 308 Q 980 297.5 1190 308" fill="none" stroke="#252a31" stroke-width="1.2" opacity=".36" />
           <g fill="#252a31" opacity=".8">
-          <rect x="820" y="299.6" width="4.6" height="27" rx="1.4" />
-          <rect x="840" y="299.0" width="4.6" height="27" rx="1.4" />
-          <rect x="962" y="297.0" width="4.6" height="27" rx="1.4" />
-          <rect x="982" y="297.0" width="4.6" height="27" rx="1.4" />
-          <rect x="1120" y="299.0" width="4.6" height="27" rx="1.4" />
-          <rect x="1140" y="299.6" width="4.6" height="27" rx="1.4" />
+            <rect x="820" y="299.6" width="4.6" height="27" rx="1.4" /><rect x="840" y="299.0" width="4.6" height="27" rx="1.4" />
+            <rect x="962" y="297.0" width="4.6" height="27" rx="1.4" /><rect x="982" y="297.0" width="4.6" height="27" rx="1.4" />
+            <rect x="1120" y="299.0" width="4.6" height="27" rx="1.4" /><rect x="1140" y="299.6" width="4.6" height="27" rx="1.4" />
           </g>
-          <g class="bridge-lamps" fill="#f2c14e" stroke="#252a31" stroke-width="0" opacity=".9">
-          <path d="M764 301.4 V296.4" />
-          <circle cx="764" cy="296.4" r="1.7" />
-          <path d="M804 299.8 V294.8" />
-          <circle cx="804" cy="294.8" r="1.7" />
-          <path d="M846 298.4 V293.4" />
-          <circle cx="846" cy="293.4" r="1.7" />
-          <path d="M888 297.5 V292.5" />
-          <circle cx="888" cy="292.5" r="1.7" />
-          <path d="M930 296.9 V291.9" />
-          <circle cx="930" cy="291.9" r="1.7" />
-          <path d="M972 296.6 V291.6" />
-          <circle cx="972" cy="291.6" r="1.7" />
-          <path d="M1014 296.7 V291.7" />
-          <circle cx="1014" cy="291.7" r="1.7" />
-          <path d="M1056 297.2 V292.2" />
-          <circle cx="1056" cy="292.2" r="1.7" />
-          <path d="M1098 298.0 V293.0" />
-          <circle cx="1098" cy="293.0" r="1.7" />
-          <path d="M1140 299.2 V294.2" />
-          <circle cx="1140" cy="294.2" r="1.7" />
-          <path d="M1182 300.8 V295.8" />
-          <circle cx="1182" cy="295.8" r="1.7" />
-          <path d="M1210 302.0 V297.0" />
-          <circle cx="1210" cy="297.0" r="1.7" />
+          <g class="bridge-lamps" fill="#f2c14e" opacity=".92">
+            <path d="M764 301.4 V296.4" /><circle cx="764" cy="296.4" r="1.7" />
+            <path d="M804 299.8 V294.8" /><circle cx="804" cy="294.8" r="1.7" />
+            <path d="M846 298.4 V293.4" /><circle cx="846" cy="293.4" r="1.7" />
+            <path d="M888 297.5 V292.5" /><circle cx="888" cy="292.5" r="1.7" />
+            <path d="M930 296.9 V291.9" /><circle cx="930" cy="291.9" r="1.7" />
+            <path d="M972 296.6 V291.6" /><circle cx="972" cy="291.6" r="1.7" />
+            <path d="M1014 296.7 V291.7" /><circle cx="1014" cy="291.7" r="1.7" />
+            <path d="M1056 297.2 V292.2" /><circle cx="1056" cy="292.2" r="1.7" />
+            <path d="M1098 298.0 V293.0" /><circle cx="1098" cy="293.0" r="1.7" />
+            <path d="M1140 299.2 V294.2" /><circle cx="1140" cy="294.2" r="1.7" />
+            <path d="M1182 300.8 V295.8" /><circle cx="1182" cy="295.8" r="1.7" />
+            <path d="M1210 302.0 V297.0" /><circle cx="1210" cy="297.0" r="1.7" />
           </g>
         </g>
 
@@ -943,7 +884,10 @@
         <g class="parallax" data-depth="5.5" stroke="#252a31" stroke-width="2.4" opacity=".12" stroke-linecap="round">
           <path d="M846 324V346M986 324V348M1134 324V346" />
         </g>
-        <g class="sp-glints" fill="#f2c14e" opacity=".46">
+        <!-- Subtle warm water reflection under Tengwang Pavilion and the setting sun -->
+        <g class="sp-glints" fill="#f2c14e" opacity=".48">
+          <rect x="424" y="330" width="38" height="2.4" rx="1.2" />
+          <rect x="412" y="340" width="58" height="2.2" rx="1.1" opacity=".6" />
           <rect x="1000" y="332" width="70" height="3" rx="1.5" />
           <rect x="1080" y="334" width="46" height="2.6" rx="1.3" />
           <rect x="1024" y="344" width="90" height="3" rx="1.5" />
@@ -953,82 +897,52 @@
           <rect x="992" y="378" width="42" height="2.4" rx="1.2" />
         </g>
         <g class="sp-waves" fill="none" stroke-linecap="round">
-          <path class="w1" d="M-60 344 C 140 334, 260 356, 440 346 C 620 336, 760 358, 940 346 C 1120 334, 1280 354, 1500 344" stroke="#0f7a6a" stroke-width="2.4" opacity=".45" />
-          <path class="w2" d="M-60 368 C 160 358, 300 380, 480 370 C 660 360, 800 382, 980 370 C 1160 358, 1320 378, 1500 368" stroke="#f2c14e" stroke-width="2.4" opacity=".62" />
-          <path class="w3" d="M-60 392 C 180 384, 340 402, 520 394 C 700 386, 860 404, 1040 394 C 1220 384, 1360 400, 1500 392" stroke="#c8402e" stroke-width="2" opacity=".34" />
+          <path class="w1" d="M-60 344 C 140 334, 260 356, 440 346 C 620 336, 760 358, 940 346 C 1120 334, 1280 354, 1500 344" stroke="#0f7a6a" stroke-width="2.4" opacity=".44" />
+          <path class="w2" d="M-60 368 C 160 358, 300 380, 480 370 C 660 360, 800 382, 980 370 C 1160 358, 1320 378, 1500 368" stroke="#f2c14e" stroke-width="2.4" opacity=".64" />
+          <path class="w3" d="M-60 392 C 180 384, 340 402, 520 394 C 700 386, 860 404, 1040 394 C 1220 384, 1360 400, 1500 392" stroke="#c8402e" stroke-width="2" opacity=".32" />
           <path class="w4" d="M-60 414 C 180 404, 340 422, 520 414 C 700 406, 860 424, 1040 414 C 1220 404, 1360 420, 1500 412" stroke="#0f7a6a" stroke-width="5" opacity=".14" />
-          <path class="w-shine" d="M-60 368 C 160 358, 300 380, 480 370 C 660 360, 800 382, 980 370 C 1160 358, 1320 378, 1500 368" stroke="#fffdf8" stroke-width="2.6" opacity=".8" stroke-dasharray="70 720" />
+          <path class="w-shine" d="M-60 368 C 160 358, 300 380, 480 370 C 660 360, 800 382, 980 370 C 1160 358, 1320 378, 1500 368" stroke="#fffdf8" stroke-width="2.6" opacity=".82" stroke-dasharray="70 720" />
         </g>
 
         <!-- 江上小船 -->
         <g class="parallax" data-depth="6.5">
-          <g transform="translate(984 346)">
+          <g transform="translate(972 344)">
             <g class="sp-boat">
-              <path d="M0 12 L64 12 L54 24 L10 24 Z" fill="#252a31" opacity=".82" />
-              <rect x="20" y="0" width="26" height="12" fill="#f4f0e6" stroke="#252a31" stroke-width="2" />
+              <path d="M0 12 L64 12 L54 24 L10 24 Z" fill="#252a31" opacity=".84" />
+              <rect x="20" y="0" width="26" height="12" fill="#f5f0e5" stroke="#252a31" stroke-width="2" />
               <rect x="16" y="-4" width="34" height="4" rx="1" fill="#c8402e" />
               <path d="M46 -4V-20" stroke="#252a31" stroke-width="2" />
               <path d="M46 -20 58 -15 46 -11 Z" fill="#f2c14e" />
-              <path d="M-30 18 q10 -4 20 0" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" opacity=".7" />
-              <circle cx="24" cy="5" r="1.8" fill="#f2c14e" opacity=".9" />
+              <path d="M-30 18 q10 -4 20 0" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" opacity=".72" />
+              <circle cx="24" cy="5" r="1.8" fill="#f2c14e" opacity=".95" />
             </g>
           </g>
         </g>
-        <rect x="0" y="330" width="1440" height="90" fill="url(#lc-haze)" />
+        <rect x="0" y="346" width="1440" height="74" fill="url(#lc-haze)" />
       </svg>
 
       <div class="gull-layer">
-      <div class="gull gull-1" style="--gx:28%;--gy:76%;--gs:calc(var(--scene-h) * .108);--gdx:42vw;--gdy:-25vh;--gs0:1;--gs1:.18;--gd:23s;--gdelay:-3s;">
-          <svg viewBox="0 0 64 30">
-            <path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" />
-            <path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" />
-            <path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" />
-            <path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" />
-            <path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" />
-          </svg>
+        <div class="gull gull-1" style="--gx:28%;--gy:76%;--gs:calc(var(--scene-h) * .108);--gdx:42vw;--gdy:-25vh;--gs0:1;--gs1:.18;--gd:23s;--gdelay:-3s;">
+          <svg viewBox="0 0 64 30"><path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" /><path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" /><path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" /><path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" /><path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" /></svg>
         </div>
-      <div class="gull gull-2" style="--gx:46%;--gy:58%;--gs:calc(var(--scene-h) * .088);--gdx:36vw;--gdy:-21vh;--gs0:1;--gs1:.16;--gd:27s;--gdelay:-12s;">
-          <svg viewBox="0 0 64 30">
-            <path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" />
-            <path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" />
-            <path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" />
-            <path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" />
-            <path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" />
-          </svg>
+        <div class="gull gull-2" style="--gx:46%;--gy:58%;--gs:calc(var(--scene-h) * .088);--gdx:36vw;--gdy:-21vh;--gs0:1;--gs1:.16;--gd:27s;--gdelay:-12s;">
+          <svg viewBox="0 0 64 30"><path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" /><path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" /><path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" /><path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" /><path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" /></svg>
         </div>
-      <div class="gull gull-3" style="--gx:63%;--gy:82%;--gs:calc(var(--scene-h) * .078);--gdx:28vw;--gdy:-24vh;--gs0:1;--gs1:.18;--gd:21s;--gdelay:-17s;">
-          <svg viewBox="0 0 64 30">
-            <path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" />
-            <path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" />
-            <path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" />
-            <path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" />
-            <path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" />
-          </svg>
+        <div class="gull gull-3" style="--gx:63%;--gy:82%;--gs:calc(var(--scene-h) * .078);--gdx:28vw;--gdy:-24vh;--gs0:1;--gs1:.18;--gd:21s;--gdelay:-17s;">
+          <svg viewBox="0 0 64 30"><path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" /><path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" /><path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" /><path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" /><path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" /></svg>
         </div>
-      <div class="gull gull-4" style="--gx:18%;--gy:52%;--gs:calc(var(--scene-h) * .068);--gdx:54vw;--gdy:-16vh;--gs0:1;--gs1:.14;--gd:30s;--gdelay:-8s;">
-          <svg viewBox="0 0 64 30">
-            <path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" />
-            <path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" />
-            <path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" />
-            <path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" />
-            <path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" />
-          </svg>
+        <div class="gull gull-4" style="--gx:18%;--gy:52%;--gs:calc(var(--scene-h) * .068);--gdx:54vw;--gdy:-16vh;--gs0:1;--gs1:.14;--gd:30s;--gdelay:-8s;">
+          <svg viewBox="0 0 64 30"><path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" /><path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" /><path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" /><path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" /><path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" /></svg>
         </div>
-      <div class="gull gull-5" style="--gx:72%;--gy:66%;--gs:calc(var(--scene-h) * .062);--gdx:24vw;--gdy:-27vh;--gs0:1;--gs1:.15;--gd:19s;--gdelay:-14s;">
-          <svg viewBox="0 0 64 30">
-            <path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" />
-            <path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" />
-            <path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" />
-            <path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" />
-            <path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" />
-          </svg>
+        <div class="gull gull-5" style="--gx:72%;--gy:66%;--gs:calc(var(--scene-h) * .062);--gdx:24vw;--gdy:-27vh;--gs0:1;--gs1:.15;--gd:19s;--gdelay:-14s;">
+          <svg viewBox="0 0 64 30"><path class="wing-l" d="M31 17 Q22 3 3 6 Q15 11 24 21 Z" /><path class="wing-r" d="M33 17 Q42 3 61 6 Q49 11 40 21 Z" /><path class="tip" d="M9 6 Q5 5 3 6 Q8 10 13 13 Q11 8 9 6 Z" /><path class="tip" d="M55 6 Q59 5 61 6 Q56 10 51 13 Q53 8 55 6 Z" /><path class="body" d="M28 19 Q32 15 36 19 Q32 23 28 19 Z" /></svg>
         </div>
       </div>
     </div>
 
     <footer class="foot">
       <span>赣江 · 滕王阁 · 八一大桥 · 南昌之星</span>
-      <span>网上南昌 · NANCHANG ONLINE</span>
+      <span class="foot-brand">网上南昌 · NANCHANG ONLINE</span>
     </footer>
   </div>
 
